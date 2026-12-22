@@ -37,7 +37,7 @@ except optionally `sudo apt-get` for missing C/C++ packages):
 
 | Profile                       | Tools & Plugins                                                                                                                                                      | Tree-sitter Parsers                                        | Runtime Expected                                                      |
 | :---------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------- | :-------------------------------------------------------------------- |
-| **Base** (default)            | Latest stable `nvim`, `stylua`, `prettier` (if `npm` present), Lazy.nvim plugins, `~/.bash_aliases`, `~/.bashrc` `PATH` hook, `git config --global core.editor nvim` | Bundled (`lua`, `markdown`, `markdown_inline`, `vim`, `c`) | `curl`, `tar`, `git` (`npm` optional)                                 |
+| **Base** (default)            | Latest stable `nvim`, `stylua`, `prettier` (if `npm` present), Lazy.nvim plugins, `~/.bash_aliases`, `~/.bashrc` `PATH` hook, `~/.gemini/GEMINI.md`, `git config --global core.editor nvim` | Bundled (`lua`, `markdown`, `markdown_inline`, `vim`, `c`) | `curl`, `tar`, `git` (`npm` optional)                                 |
 | **`python`** (`py`)           | `pyright`, `black`, `isort`                                                                                                                                          | `python`                                                   | `python3` (+ `npm` for `pyright`)                                     |
 | **`ts`** (`js`, `typescript`) | `typescript`, `typescript-language-server`                                                                                                                           | `typescript`, `javascript`, `tsx`                          | `npm`                                                                 |
 | **`go`** (`golang`)           | `gopls`                                                                                                                                                              | `go`, `gomod`, `gowork`                                    | `go`                                                                  |
@@ -58,17 +58,17 @@ except optionally `sudo apt-get` for missing C/C++ packages):
 
 ## Options
 
-| Flag                        | Description                                                                 |
-| :-------------------------- | :-------------------------------------------------------------------------- |
-| `python`, `ts`, `go`, `cpp` | Enable one or more language profiles.                                       |
-| `auto`                      | Auto-detect installed runtimes on `PATH` and enable matching profiles.      |
-| `all`                       | Enable all language profiles.                                               |
-| `--nerd-font`               | Enable Nerd Font icons in Neovim (off by default).                          |
-| `--no-nerd-font`            | Disable Nerd Font icons and use plain ASCII icons (default).                |
-| `--update`                  | Re-download/upgrade already-installed binaries and sync Neovim plugins.     |
-| `--no-dotfiles`             | Skip `~/.bash_aliases`, `~/.bashrc` wiring, and `git` editor configuration. |
-| `--ref <branch\|tag>`       | Git ref to fetch configs from when piped via `curl` (default: `main`).      |
-| `-h`, `--help`              | Show usage information.                                                     |
+| Flag                        | Description                                                                                      |
+| :-------------------------- | :----------------------------------------------------------------------------------------------- |
+| `python`, `ts`, `go`, `cpp` | Enable one or more language profiles.                                                            |
+| `auto`                      | Auto-detect installed runtimes on `PATH` and enable matching profiles.                           |
+| `all`                       | Enable all language profiles.                                                                    |
+| `--nerd-font`               | Enable Nerd Font icons in Neovim (off by default).                                               |
+| `--no-nerd-font`            | Disable Nerd Font icons and use plain ASCII icons (default).                                     |
+| `--update`                  | Re-download/upgrade already-installed binaries and sync Neovim plugins.                          |
+| `--no-dotfiles`             | Skip `~/.bash_aliases`, `~/.bashrc` wiring, `~/.gemini/GEMINI.md`, and `git` editor configuration. |
+| `--ref <branch\|tag>`       | Git ref to fetch configs from when piped via `curl` (default: `main`).                           |
+| `-h`, `--help`              | Show usage information.                                                                          |
 
 ## Repository Layout
 
@@ -77,3 +77,5 @@ except optionally `sudo apt-get` for missing C/C++ packages):
   `which-key`, `nvim-tree`, `conform`, `blink.cmp`, `nvim-treesitter`,
   `gitsigns`, and conditional `nvim-dap`).
 - `config/bash_aliases` — Aliases `vim`, `vi`, and `vidiff` to `nvim`.
+- `config/gemini/GEMINI.md` — Global Antigravity/Gemini rules installed to
+  `~/.gemini/GEMINI.md`.

@@ -7,6 +7,7 @@ DEV_X_REF="${DEV_X_REF:-main}"
 LOCAL_BIN="${HOME}/.local/bin"
 DEV_X_SHARE="${HOME}/.local/share/dev-x"
 NVIM_CONFIG_DIR="${HOME}/.config/nvim"
+GEMINI_CONFIG_DIR="${HOME}/.gemini"
 
 # Runtime flags and enabled language selections.
 OPT_UPDATE=0
@@ -147,7 +148,7 @@ Options:
   --nerd-font              Enable Nerd Font icons in Neovim (off by default).
   --no-nerd-font           Disable Nerd Font icons and use plain ASCII icons (default).
   --update                 Re-install or upgrade already-installed tools and plugins.
-  --no-dotfiles            Skip ~/.bash_aliases, ~/.bashrc PATH wiring, and git editor config.
+  --no-dotfiles            Skip ~/.bash_aliases, ~/.bashrc PATH wiring, ~/.gemini/GEMINI.md, and git editor config.
   --ref <branch|tag>       Git ref to fetch configs from when piped via curl (default: main).
   -h, --help               Show this help message.
 
@@ -278,11 +279,12 @@ return {
 EOF
 }
 
-# Install Neovim and optional shell configuration files with non-destructive backups.
+# Install Neovim, Antigravity/Gemini rules, and optional shell configuration files with non-destructive backups.
 install_configs() {
 	copy_with_backup "${CONFIG_SOURCE_DIR}/nvim/init.lua" "${NVIM_CONFIG_DIR}/init.lua"
 	if [ "${OPT_DOTFILES}" -eq 1 ]; then
 		copy_with_backup "${CONFIG_SOURCE_DIR}/bash_aliases" "${HOME}/.bash_aliases"
+		copy_with_backup "${CONFIG_SOURCE_DIR}/gemini/GEMINI.md" "${GEMINI_CONFIG_DIR}/GEMINI.md"
 	fi
 }
 
